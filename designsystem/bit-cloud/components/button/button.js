@@ -114,6 +114,9 @@ export const Button = ({
     text === '' && (iconLeft || iconRight) && styles.push(buttonIconOnly);
     iconLeft && styles.push(buttonIconLeft);
     iconRight && styles.push(buttonIconRight);
+    // Spinnern och bocken renderas på iconLefts plats och behöver samma avstånd
+    // till texten som vilken vänsterikon som helst.
+    statusIcon && !iconLeft && styles.push(buttonIconLeft);
     smallButtonStyle && styles.push(smallStyle);
     (statusIcon || isPending) && styles.push(statusStyle);
     isInactive && styles.push(inactiveStyle);

@@ -333,6 +333,14 @@ export const ButtonStates = () => {
         <Button state="loading" text="Sparar..." />
         <Button state="done" text="Inställningar är sparade" />
       </div>
+      <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', padding: '24px' }}>
+        <Button text="Spara inställningar" iconRight={<Icon icon="LinkArrow" />} />
+        <Button
+          state="pending"
+          text="Spara inställningar"
+          iconRight={<Icon icon="LinkArrow" />}
+        />
+      </div>
     </CompositionFonts>
   );
 };

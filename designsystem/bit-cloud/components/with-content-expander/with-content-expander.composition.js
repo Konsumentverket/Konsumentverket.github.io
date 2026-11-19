@@ -2,6 +2,7 @@ import React from 'react';
 import {
   globalStyles as GlobalStyles,
   CompositionFonts,
+  newColors,
 } from '@konsumentverket-sverige/designsystem.utils';
 
 import { WithContentExpander } from './with-content-expander.js';
@@ -473,14 +474,18 @@ export const PanelStylingWithContentExpander = () => {
           margin: 0,
           padding: '16px 24px',
           borderRadius: '16px',
-          backgroundColor: '#EFF8FD',
+          backgroundColor: newColors.shades.lightBlue,
         }}
       >
         {questions.map((question, index) => (
           <li
             key={question}
             style={{
-              borderTop: index === 0 ? 'none' : '1px solid #DFF1FB',
+              borderTop:
+                index === 0
+                  ? 'none'
+                  : `1px solid ${newColors.shades.mediumBlue50}`,
+              paddingTop: index === 0 ? 0 : '8px',
             }}
           >
             <WithContentExpander

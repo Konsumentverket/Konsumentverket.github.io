@@ -325,7 +325,11 @@ export const linkStyleLightBlueAlternativeExpandedWithNoBorderLeftRadius = css`
 export const chevronStyle = css`
   fill: ${newColors.primaries.fullBlue};
   transform: rotate(0);
-  width: 18px;
+
+  && {
+    width: 12px;
+    min-width: 12px;
+  }
 
   html[data-theme='dark'] & {
     fill: ${newColors.shades.mediumBlue};
@@ -384,6 +388,9 @@ export const containerPanelStyle = css`
   box-shadow: none;
   border: 0;
   border-radius: 0;
+  /* containerStyle klipper mot sin rundade kant. Panelvarianten har varken radie
+     eller bakgrund att klippa, men klippningen kapade panelens skugga. */
+  overflow: visible;
 
   html[data-theme='dark'] & {
     background-color: transparent;
@@ -461,15 +468,19 @@ export const expandedAreaPanelStyle = css`
 
 
 export const headerPanelStyle = css`
-  padding: ${spacing.s} 0;
+  margin-top: ${spacing.xs};
+  padding: 0 0 ${spacing.xs} 0;
 
   @media (min-width: ${breakpoints.m}) {
-    padding: ${spacing.s} 0;
+    padding: 0 0 ${spacing.xs} 0;
   }
 `;
 
 
 export const expandedAreaExpandedPanelStyle = css`
+  /* Hopfällt läge behöver overflow: hidden för att dölja innehållet på höjden 0.
+     Utfällt finns inget att dölja, och klippningen skar av panelens skugga. */
+  overflow: visible;
   padding: 0 0 ${spacing.s} 0;
 
   @media (min-width: ${breakpoints.m}) {
@@ -500,12 +511,13 @@ export const panelStyleWrapper = css`
   background-color: #fff;
   margin-top: ${spacing.xs};
   border-radius: 16px;
-  padding: ${spacing.m};
+  padding: ${spacing.s};
+  box-shadow: 0px 4px 20px 0px rgba(22, 34, 89, 0.1);
 
   html[data-theme='dark'] & {
-    background-color: ${newColors.shades.kovBlue75}
+    background-color: ${newColors.shades.kovBlue75};
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
   }
-
 `;
 
 export const indentArrowPanelStyle = css`

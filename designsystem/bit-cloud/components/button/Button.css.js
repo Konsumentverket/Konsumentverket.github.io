@@ -71,14 +71,14 @@ export const buttonStyle = css`
  * knapp. Hover och active neutraliseras – i de här lägena finns inget att klicka på
  * som ger något nytt.
  *
+ * Enbart färg här, ingen layout. Ett statusläge ska ha exakt samma mått som samma
+ * knapp i grundläge – ikonavstånden sköts av buttonIconLeft/buttonIconRight, och
+ * egen flex och gap ovanpå dem gjorde knappen bredare bara för att den bytt färg.
+ *
  * disabled-attributet går inte att använda för det här, eftersom :disabled gör
  * knappen grå och då försvinner hela statusfärgen.
  */
 export const statusStyle = css`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
   background-color: ${newColors.shades.fullBlue50};
   border-color: ${newColors.shades.fullBlue50};
   color: ${newColors.kovWhite};

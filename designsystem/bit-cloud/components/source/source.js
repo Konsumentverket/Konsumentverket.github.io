@@ -92,7 +92,7 @@ export const Source = ({
           <div css={rightAlign}>
             <p css={reviewText}>
               {`
-                  ${reviewedDateText || english == true ? 'Proofread: ' : 'Granskad: '}
+                  ${reviewedDateText || english == true ? 'Last reviewed: ' : 'Granskad: '}
                   ${reviewed.getDate()}
                   ${
                     english
